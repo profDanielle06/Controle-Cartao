@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Cartões e Dívidas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Controle de Cartões</h1>
+    <p>Compras, faturas, pagamentos e dívidas por pessoa</p>
+  </div>
+  <button class="primary" id="exportBtn">Exportar dados</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="dashboard">Visão geral</button>
+  <button class="tab" data-tab="purchases">Compras</button>
+  <button class="tab" data-tab="cards">Cartões e faturas</button>
+  <button class="tab" data-tab="people">Pessoas</button>
+  <button class="tab" data-tab="payments">Pagamentos</button>
+</nav>
+
+<main>
+  <section id="dashboard" class="panel active">
+    <div class="section-head"><div><h2>Resumo geral</h2><p>Acompanhe os valores cadastrados no sistema.</p></div></div>
+    <div class="stats">
+      <article class="stat"><span>Total de compras</span><strong id="statPurchases">R$ 0,00</strong></article>
+      <article class="stat"><span>Total das faturas</span><strong id="statInvoices">R$ 0,00</strong></article>
+      <article class="stat"><span>Total pago</span><strong id="statPaid">R$ 0,00</strong></article>
+      <article class="stat highlight"><span>Dívida em aberto</span><strong id="statDebt">R$ 0,00</strong></article>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <h3>Dívida por pessoa</h3>
+        <div class="table-wrap"><table><thead><tr><th>Pessoa</th><th>Compras</th><th>Pagamentos</th><th>Saldo devedor</th></tr></thead><tbody id="peopleSummary"></tbody></table></div>
+      </article>
+      <article class="card">
+        <h3>Resumo por cartão</h3>
+        <div class="table-wrap"><table><thead><tr><th>Cartão</th><th>Compras</th><th>Fatura informada</th><th>Diferença</th></tr></thead><tbody id="cardSummary"></tbody></table></div>
+      </article>
+    </div>
+    <article class="card">
+      <h3>Conferência das faturas</h3>
+      <p class="muted">A diferença é calculada como: fatura informada menos total das compras lançadas no cartão.</p>
+      <div id="invoiceChecks" class="checks"></div>
+    </article>
+  </section>
+
+  <section id="purchases" class="panel">
+    <div class="section-head"><div><h2>Compras</h2><p>Registre cada compra no cartão utilizado.</p></div></div>
+    <form id="purchaseForm" class="form-grid">
+      <label>Pessoa<select id="purchasePerson" required></select></label>
+      <label>Cartão<select id="purchaseCard" required></select></label>
+      <label>Descrição<input id="purchaseDescription" placeholder="Ex.: mercado, combustível" required></label>
+      <label>Data<input id="purchaseDate" type="date" required></label>
+      <label>Valor (R$)<input id="purchaseAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+      <button class="primary" type="submit">Adicionar compra</button>
+    </form>
+    <div class="toolbar"><input id="purchaseSearch" placeholder="Buscar por pessoa, cartão ou descrição..."></div>
+    <div class="table-wrap"><table><thead><tr><th>Data</th><th>Pessoa</th><th>Cartão</th><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
+  </section>
+
+  <section id="cards" class="panel">
+    <div class="section-head"><div><h2>Cartões e faturas</h2><p>Cadastre cartões e informe o valor da fatura para conferência.</p></div></div>
+    <form id="cardForm" class="form-grid">
+      <label>Nome do cartão<input id="cardName" placeholder="Ex.: Santander" required></label>
+      <label>Limite (R$)<input id="cardLimit" type="number" min="0" step="0.01" placeholder="Opcional"></label>
+      <label>Dia de vencimento<input id="cardDue" type="number" min="1" max="31" placeholder="Ex.: 16"></label>
+      <label>Fatura de referência<input id="invoiceMonth" type="month" required></label>
+      <label>Valor da fatura (R$)<input id="invoiceAmount" type="number" min="0" step="0.01" required></label>
+      <button class="primary" type="submit">Salvar cartão / fatura</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>Cartão</th><th>Vencimento</th><th>Limite</th><th>Compras lançadas</th><th>Fatura</th><th>Diferença</th><th></th></tr></thead><tbody id="cardsTable"></tbody></table></div>
+    <p class="hint">Cada fatura é vinculada a um cartão e a um mês. Cadastre novamente o valor quando houver uma nova fatura.</p>
+  </section>
+
+  <section id="people" class="panel">
+    <div class="section-head"><div><h2>Pessoas</h2><p>Cadastre quem utiliza os cartões.</p></div></div>
+    <form id="personForm" class="inline-form">
+      <input id="personName" placeholder="Nome da pessoa" required>
+      <button class="primary" type="submit">Adicionar pessoa</button>
+    </form>
+    <div id="peopleList" class="people-list"></div>
+  </section>
+
+  <section id="payments" class="panel">
+    <div class="section-head"><div><h2>Pagamentos</h2><p>Registre pagamentos para abater a dívida de cada pessoa.</p></div></div>
+    <form id="paymentForm" class="form-grid">
+      <label>Pessoa<select id="paymentPerson" required></select></label>
+      <label>Data<input id="paymentDate" type="date" required></label>
+      <label>Valor pago (R$)<input id="paymentAmount" type="number" min="0.01" step="0.01" required></label>
+      <label>Observação<input id="paymentNote" placeholder="Ex.: pagamento via Pix"></label>
+      <button class="primary" type="submit">Registrar pagamento</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>Data</th><th>Pessoa</th><th>Observação</th><th>Valor pago</th><th></th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
+    <div class="notice">Os pagamentos são abatidos do saldo total da pessoa, independentemente de qual cartão originou a compra. O saldo não fica negativo: eventual valor pago acima da dívida é sinalizado no resumo.</div>
+  </section>
+</main>
+
+<footer>Os dados ficam salvos neste navegador. Faça exportações periódicas para manter uma cópia de segurança.</footer>
+<script src="app.js"></script>
+</body>
+</html>
