@@ -9,7 +9,7 @@
 <body>
 <header class="topbar">
   <div>
-    <h1>Controle de Cartões</h1>
+    <h1,i>Controle de Cartões</h1>
     <p>Compras, faturas, pagamentos e dívidas por pessoa</p>
   </div>
   <button class="primary" id="exportBtn">Exportar dados</button>
@@ -55,12 +55,15 @@
       <label>Pessoa<select id="purchasePerson" required></select></label>
       <label>Cartão<select id="purchaseCard" required></select></label>
       <label>Descrição<input id="purchaseDescription" placeholder="Ex.: mercado, combustível" required></label>
-      <label>Data<input id="purchaseDate" type="date" required></label>
-      <label>Valor (R$)<input id="purchaseAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+      <label>Data da compra<input id="purchaseDate" type="date" required></label>
+      <label>Valor total da compra (R$)<input id="purchaseAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+      <label>Quantidade de parcelas<input id="purchaseInstallments" type="number" min="1" max="120" value="1" required></label>
+      <label>Primeira fatura (mês)<input id="firstInstallmentMonth" type="month" required></label>
       <button class="primary" type="submit">Adicionar compra</button>
     </form>
+    <p class="hint">Cadastre a compra uma única vez. As parcelas serão distribuídas automaticamente nas faturas mensais seguintes, a partir do mês escolhido.</p>
     <div class="toolbar"><input id="purchaseSearch" placeholder="Buscar por pessoa, cartão ou descrição..."></div>
-    <div class="table-wrap"><table><thead><tr><th>Data</th><th>Pessoa</th><th>Cartão</th><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Data</th><th>Pessoa</th><th>Cartão</th><th>Descrição</th><th>Valor total</th><th>Parcelamento</th><th></th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
   </section>
 
   <section id="cards" class="panel">
