@@ -20,3 +20,4 @@ button{font:inherit;cursor:pointer}.primary{border:0;border-radius:8px;padding:1
 footer{text-align:center;padding:25px 15px;color:#64748b;font-size:12px}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid.two{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(130px,1fr))}.topbar{align-items:flex-start;flex-direction:column}}
 @media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:18px}.form-grid{grid-template-columns:1fr}.inline-form{flex-direction:column}.section-head h2{font-size:20px}}
+small{color:#64748b;font-size:11px}
