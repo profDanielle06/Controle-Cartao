@@ -44,3 +44,7 @@ small{color:#64748b;font-size:11px}
 .people-year-table th.month-col{min-width:112px;text-align:right}
 .people-year-table td.num{font-variant-numeric:tabular-nums}
 @media(max-width:650px){.year-filter{align-items:flex-start;flex-direction:column}.year-filter select{max-width:100%}}
+
+.row-actions{display:flex;gap:6px;align-items:center}
+.edit-action{border:0;background:#dbeafe;color:#1d4ed8;padding:6px 9px;border-radius:6px;font-weight:600}
+.edit-action:hover{background:#bfdbfe}
