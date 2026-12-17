@@ -9,7 +9,7 @@
 <body>
 <header class="topbar">
   <div>
-    <h1,i>Controle de Cartões</h1>
+    <h1>Controle de Cartões</h1>
     <p>Compras, faturas, pagamentos e dívidas por pessoa</p>
   </div>
   <button class="primary" id="exportBtn">Exportar dados</button>
@@ -32,6 +32,22 @@
       <article class="stat"><span>Total pago</span><strong id="statPaid">R$ 0,00</strong></article>
       <article class="stat highlight"><span>Dívida em aberto</span><strong id="statDebt">R$ 0,00</strong></article>
     </div>
+    <article class="card monthly-lookup">
+      <h3>Consulta mensal por pessoa</h3>
+      <p class="muted">Escolha a pessoa e o mês para consultar somente as parcelas que vencem naquele mês. Compras parceladas aparecem automaticamente na quantidade de meses cadastrada, sem precisar lançar novamente.</p>
+      <div class="lookup-controls">
+        <label>Pesquisar pessoa
+          <input id="monthlyPersonSearch" list="monthlyPeopleOptions" placeholder="Digite o nome da pessoa...">
+          <datalist id="monthlyPeopleOptions"></datalist>
+        </label>
+        <label>Mês da fatura
+          <input id="monthlyDueMonth" type="month">
+        </label>
+      </div>
+      <div id="monthlyPersonResult" class="monthly-result">
+        <p class="muted">Digite o nome de uma pessoa para consultar os valores do mês.</p>
+      </div>
+    </article>
     <div class="grid two">
       <article class="card">
         <h3>Dívida por pessoa</h3>
@@ -81,12 +97,19 @@
   </section>
 
   <section id="people" class="panel">
-    <div class="section-head"><div><h2>Pessoas</h2><p>Cadastre quem utiliza os cartões.</p></div></div>
+    <div class="section-head"><div><h2>Pessoas</h2><p>Consulte quanto cada pessoa acumulou para pagar em cada mês do ano.</p></div></div>
     <form id="personForm" class="inline-form">
       <input id="personName" placeholder="Nome da pessoa" required>
       <button class="primary" type="submit">Adicionar pessoa</button>
     </form>
-    <div id="peopleList" class="people-list"></div>
+    <div class="year-filter">
+      <label for="peopleYear">Ano para consulta</label>
+      <select id="peopleYear"></select>
+    </div>
+    <p class="hint">Os valores mensais somam automaticamente as compras à vista e as parcelas que vencem em cada mês, em todos os cartões. A tabela é atualizada a cada novo lançamento.</p>
+    <div class="table-wrap people-year-table">
+      <table><thead id="peopleYearHead"></thead><tbody id="peopleYearBody"></tbody></table>
+    </div>
   </section>
 
   <section id="payments" class="panel">
