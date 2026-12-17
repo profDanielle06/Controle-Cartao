@@ -100,7 +100,7 @@ function renderPurchases(){
     return `<tr><td>${x.date}</td><td>${esc(personName(x.personId))}</td><td>${esc(cardName(x.cardId))}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td>${count}x de ${money(installmentValue(x))}<br><small>Início: ${esc(start||'—')}</small></td><td><button class="action" onclick="removeItem('purchases','${x.id}')">Excluir</button></td></tr>`;
   }).join('')||empty(7)
 }
-function renderCards(){document.getElementById('cardsTable').innerHTML=db.cards.map(c=>{let bought=cardPurchases(c.id),invTotal=sum(db.invoices.filter(i=>i.cardId===c.id),i=>i.amount);return `<tr><td>${esc(c.name)}</td><td>${c.due||'—'}</td><td>${c.limit?money(c.limit):'—'}</td><td>${money(bought)}</td><td>${money(invTotal)}</td><td>${money(invTotal-bought)}</td><td><button class="action" onclick="removeCard('${c.id}')">Excluir</button></td></tr>`}).join('')||empty(7)}
+function renderCards(){document.getElementById('cardsTable').innerHTML=db.cards.map(c=>{let bought=cardPurchases(c.id),invTotal=sum(db.invoices.filter(i=>i.cardId===c.id),i=>i.amount);return `<tr><td>${esc(c.name)}</td><td>${c.due||'—'}</td><td>${c.limit?money(c.limit):'—'}</td><td>${money(bought)}</td><td>${money(invTotal)}</td><td>${money(invTotal-bought)}</td><td><div class="row-actions"><button class="edit-action" onclick="editCard('${c.id}')">Editar</button><button class="action" onclick="removeCard('${c.id}')">Excluir</button></div></td></tr>`}).join('')||empty(7)}
 function renderPeople(){
   const yearSelect=document.getElementById('peopleYear');
   const currentYear=new Date().getFullYear();
@@ -151,6 +151,25 @@ document.getElementById('peopleYear').addEventListener('change',renderPeople);
 document.getElementById('monthlyPersonSearch').addEventListener('input',renderMonthlyPerson);
 document.getElementById('monthlyDueMonth').addEventListener('change',renderMonthlyPerson);
 function removeItem(group,itemId){if(confirm('Excluir este registro?')){db[group]=db[group].filter(x=>x.id!==itemId);save()}}
+function editCard(cid){
+  const card=db.cards.find(x=>x.id===cid);
+  if(!card)return;
+  const name=prompt('Nome do cartão:',card.name);
+  if(name===null)return;
+  if(!name.trim())return alert('Informe o nome do cartão.');
+  const limitText=prompt('Limite do cartão (R$):',card.limit||'');
+  if(limitText===null)return;
+  const dueText=prompt('Dia de vencimento (1 a 31):',card.due||'');
+  if(dueText===null)return;
+  const limit=limitText.trim()===''?0:Number(limitText.replace(',','.'));
+  const due=dueText.trim()===''?0:Number(dueText);
+  if(!Number.isFinite(limit)||limit<0)return alert('Informe um limite válido.');
+  if(!Number.isInteger(due)||due<0||due>31)return alert('O vencimento deve ser um dia entre 1 e 31, ou ficar em branco.');
+  const duplicate=db.cards.some(x=>x.id!==cid&&x.name.trim().toLocaleLowerCase('pt-BR')===name.trim().toLocaleLowerCase('pt-BR'));
+  if(duplicate)return alert('Já existe outro cartão com esse nome.');
+  card.name=name.trim();card.limit=limit;card.due=due;
+  save();
+}
 function removeCard(cid){if(!confirm('Excluir cartão? Compras e faturas vinculadas também serão excluídas.'))return;db.cards=db.cards.filter(x=>x.id!==cid);db.purchases=db.purchases.filter(x=>x.cardId!==cid);db.invoices=db.invoices.filter(x=>x.cardId!==cid);save()}
 function removePerson(pid){if(!confirm('Excluir pessoa? Compras e pagamentos vinculados também serão excluídos.'))return;db.people=db.people.filter(x=>x.id!==pid);db.purchases=db.purchases.filter(x=>x.personId!==pid);db.payments=db.payments.filter(x=>x.personId!==pid);save()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
