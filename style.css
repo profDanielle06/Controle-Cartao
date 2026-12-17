@@ -48,3 +48,5 @@ small{color:#64748b;font-size:11px}
 .row-actions{display:flex;gap:6px;align-items:center}
 .edit-action{border:0;background:#dbeafe;color:#1d4ed8;padding:6px 9px;border-radius:6px;font-weight:600}
 .edit-action:hover{background:#bfdbfe}
+
+.row-actions{flex-wrap:wrap}
