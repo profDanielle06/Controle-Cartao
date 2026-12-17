@@ -100,7 +100,7 @@ function renderPurchases(){
     return `<tr><td>${x.date}</td><td>${esc(personName(x.personId))}</td><td>${esc(cardName(x.cardId))}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td>${count}x de ${money(installmentValue(x))}<br><small>Início: ${esc(start||'—')}</small></td><td><button class="action" onclick="removeItem('purchases','${x.id}')">Excluir</button></td></tr>`;
   }).join('')||empty(7)
 }
-function renderCards(){document.getElementById('cardsTable').innerHTML=db.cards.map(c=>{let bought=cardPurchases(c.id),invTotal=sum(db.invoices.filter(i=>i.cardId===c.id),i=>i.amount);return `<tr><td>${esc(c.name)}</td><td>${c.due||'—'}</td><td>${c.limit?money(c.limit):'—'}</td><td>${money(bought)}</td><td>${money(invTotal)}</td><td>${money(invTotal-bought)}</td><td><div class="row-actions"><button class="edit-action" onclick="editCard('${c.id}')">Editar</button><button class="action" onclick="removeCard('${c.id}')">Excluir</button></div></td></tr>`}).join('')||empty(7)}
+function renderCards(){document.getElementById('cardsTable').innerHTML=db.cards.map(c=>{let bought=cardPurchases(c.id),invTotal=sum(db.invoices.filter(i=>i.cardId===c.id),i=>i.amount);return `<tr><td>${esc(c.name)}</td><td>${c.due||'—'}</td><td>${c.limit?money(c.limit):'—'}</td><td>${money(bought)}</td><td>${money(invTotal)}</td><td>${money(invTotal-bought)}</td><td><div class="row-actions"><button class="edit-action" onclick="editCard('${c.id}')">Editar cartão</button><button class="edit-action" onclick="editInvoice('${c.id}')">Editar fatura</button><button class="action" onclick="removeCard('${c.id}')">Excluir</button></div></td></tr>`}).join('')||empty(7)}
 function renderPeople(){
   const yearSelect=document.getElementById('peopleYear');
   const currentYear=new Date().getFullYear();
@@ -151,6 +151,23 @@ document.getElementById('peopleYear').addEventListener('change',renderPeople);
 document.getElementById('monthlyPersonSearch').addEventListener('input',renderMonthlyPerson);
 document.getElementById('monthlyDueMonth').addEventListener('change',renderMonthlyPerson);
 function removeItem(group,itemId){if(confirm('Excluir este registro?')){db[group]=db[group].filter(x=>x.id!==itemId);save()}}
+function editInvoice(cid){
+  const card=db.cards.find(x=>x.id===cid);
+  if(!card)return;
+  const available=db.invoices.filter(x=>x.cardId===cid);
+  if(!available.length)return alert('Este cartão ainda não possui faturas cadastradas.');
+  const months=available.map(x=>x.month).sort();
+  const month=prompt('Informe o mês da fatura que deseja editar (AAAA-MM):\\n'+months.join(' | '),months[months.length-1]);
+  if(month===null)return;
+  const invoice=available.find(x=>x.month===month.trim());
+  if(!invoice)return alert('Não foi encontrada uma fatura desse cartão para o mês informado.');
+  const amountText=prompt('Novo valor da fatura (R$):',Number(invoice.amount).toFixed(2).replace('.',','));
+  if(amountText===null)return;
+  const amount=Number(amountText.trim().replace(/\\./g,'').replace(',','.'));
+  if(!Number.isFinite(amount)||amount<0)return alert('Informe um valor de fatura válido.');
+  invoice.amount=amount;
+  save();
+}
 function editCard(cid){
   const card=db.cards.find(x=>x.id===cid);
   if(!card)return;
