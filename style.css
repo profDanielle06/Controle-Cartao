@@ -21,3 +21,26 @@ footer{text-align:center;padding:25px 15px;color:#64748b;font-size:12px}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid.two{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(130px,1fr))}.topbar{align-items:flex-start;flex-direction:column}}
 @media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:18px}.form-grid{grid-template-columns:1fr}.inline-form{flex-direction:column}.section-head h2{font-size:20px}}
 small{color:#64748b;font-size:11px}
+
+.lookup-controls{display:grid;grid-template-columns:minmax(220px,1fr) 190px;gap:12px;margin:16px 0}
+.monthly-result{margin-top:12px}
+.monthly-total{display:flex;flex-direction:column;gap:5px;padding:17px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;margin-bottom:12px}
+.monthly-total span{font-weight:700;color:#1e40af}
+.monthly-total strong{font-size:30px;color:#172554;font-variant-numeric:tabular-nums}
+.monthly-total small,.monthly-foot{color:#64748b;font-size:13px}
+.monthly-table{margin-bottom:10px}
+.total-row td{background:#f8fafc}
+.monthly-foot{padding:10px 2px}
+@media(max-width:600px){.lookup-controls{grid-template-columns:1fr}.monthly-total strong{font-size:25px}}
+
+.monthly-breakdown{margin-top:15px}
+.monthly-breakdown h4{margin:0 0 8px;font-size:14px;color:#334155}
+
+.year-filter{display:flex;align-items:center;gap:12px;margin:14px 0}
+.year-filter label{min-width:120px}
+.year-filter select{max-width:160px}
+.people-year-table{overflow-x:auto}
+.people-year-table table{min-width:1450px}
+.people-year-table th.month-col{min-width:112px;text-align:right}
+.people-year-table td.num{font-variant-numeric:tabular-nums}
+@media(max-width:650px){.year-filter{align-items:flex-start;flex-direction:column}.year-filter select{max-width:100%}}
